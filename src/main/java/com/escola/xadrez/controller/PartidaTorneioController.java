@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,7 +18,7 @@ public class PartidaTorneioController {
     @Autowired
     private PartidaTorneioRepository repository;
 
-    // 1 - Listar todas as partidas
+
     @GetMapping
     public ResponseEntity<List<PartidaTorneio>> listar() {
         return ResponseEntity.ok(repository.findAll());
@@ -34,10 +34,10 @@ public class PartidaTorneioController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // 3 - Cadastrar nova partida
+
     @PostMapping
     public ResponseEntity<PartidaTorneio> cadastrar(
-            @RequestBody PartidaTorneio partida) {
+           @Valid @RequestBody PartidaTorneio partida) {
 
         partida.setVencedor("PENDENTE");
         partida.setFinalizada(false);
@@ -47,11 +47,11 @@ public class PartidaTorneioController {
         return ResponseEntity.status(HttpStatus.CREATED).body(novaPartida);
     }
 
-   // 4 - Atualizar partida
+
     @PutMapping("/{id}")
     public ResponseEntity<PartidaTorneio> atualizar(
             @PathVariable Long id,
-            @RequestBody PartidaTorneio dados) {
+          @Valid @RequestBody PartidaTorneio dados) {
 
         Optional<PartidaTorneio> partidaExistente = repository.findById(id);
 
@@ -66,7 +66,7 @@ public class PartidaTorneioController {
         }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // 5 - Excluir partida
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
 
@@ -80,7 +80,7 @@ public class PartidaTorneioController {
 
         return ResponseEntity.noContent().build();
     }
-    // 6 - Declarar resultado da partida
+
     @PatchMapping("/{id}/declarar-resultado")
     public ResponseEntity<?> declararResultado(@PathVariable Long id, @RequestBody PartidaTorneio dados) {
 
